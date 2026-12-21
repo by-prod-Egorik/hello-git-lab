@@ -1,0 +1,695 @@
+Создана пустая папка hello
+$ git --version
+git version 2.56.0.windows.4
+$ git config --global --get user.name
+Егор Пономаренко
+$ git config --global --get user.email
+167747149+by-prod-Egorik@users.noreply.github.com
+Запись файла hello.html
+Hello, World
+$ git init -b master
+Initialized empty Git repository in hello/.git/
+$ git config core.autocrlf false
+
+$ git add hello.html
+
+$ git commit -m 'First Commit'
+[master (root-commit) aab87b2] First Commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.html
+$ git rev-parse HEAD
+aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18
+$ git status
+On branch master
+nothing to commit, working tree clean
+Запись файла hello.html
+<h1>Hello, World!</h1>
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git add hello.html
+
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+$ git commit -m 'Added h1 tag'
+[master 6580163] Added h1 tag
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git rev-parse HEAD
+6580163052075c35df98a5b176ee8d4a10edd357
+Запись файла hello.html
+<html>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git add hello.html
+
+Запись файла hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+$ git diff --cached
+diff --git a/hello.html b/hello.html
+index f76d8e9..6da0629 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1 +1,5 @@
+-<h1>Hello, World!</h1>
++<html>
++  <body>
++    <h1>Hello, World!</h1>
++  </body>
++</html>
+$ git diff
+diff --git a/hello.html b/hello.html
+index 6da0629..0d576c4 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1,4 +1,6 @@
+ <html>
++  <head>
++  </head>
+   <body>
+     <h1>Hello, World!</h1>
+   </body>
+$ git commit -m 'Added standard HTML page tags'
+[master 3956ed2] Added standard HTML page tags
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+$ git rev-parse HEAD
+3956ed2e22b241d8f831afbeb170186f393ae82d
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git add .
+
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+$ git commit -m 'Added HTML header'
+[master 24ea282] Added HTML header
+ 1 file changed, 2 insertions(+)
+$ git rev-parse HEAD
+24ea282310e391c4d46ef0e8d3b40c0fda852572
+$ git log
+commit 24ea282310e391c4d46ef0e8d3b40c0fda852572
+Author: Егор Пономаренко <167747149+by-prod-Egorik@users.noreply.github.com>
+Date:   Mon Dec 21 21:30:52 2026 +0500
+
+    Added HTML header
+
+commit 3956ed2e22b241d8f831afbeb170186f393ae82d
+Author: Егор Пономаренко <167747149+by-prod-Egorik@users.noreply.github.com>
+Date:   Mon Dec 21 21:30:52 2026 +0500
+
+    Added standard HTML page tags
+
+commit 6580163052075c35df98a5b176ee8d4a10edd357
+Author: Егор Пономаренко <167747149+by-prod-Egorik@users.noreply.github.com>
+Date:   Mon Dec 21 21:30:51 2026 +0500
+
+    Added h1 tag
+
+commit aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18
+Author: Егор Пономаренко <167747149+by-prod-Egorik@users.noreply.github.com>
+Date:   Mon Dec 21 21:30:51 2026 +0500
+
+    First Commit
+$ git log --pretty=oneline
+24ea282310e391c4d46ef0e8d3b40c0fda852572 Added HTML header
+3956ed2e22b241d8f831afbeb170186f393ae82d Added standard HTML page tags
+6580163052075c35df98a5b176ee8d4a10edd357 Added h1 tag
+aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18 First Commit
+$ git log --pretty=oneline --max-count=2
+24ea282310e391c4d46ef0e8d3b40c0fda852572 Added HTML header
+3956ed2e22b241d8f831afbeb170186f393ae82d Added standard HTML page tags
+$ git log --pretty=oneline '--since=5 minutes ago'
+24ea282310e391c4d46ef0e8d3b40c0fda852572 Added HTML header
+3956ed2e22b241d8f831afbeb170186f393ae82d Added standard HTML page tags
+6580163052075c35df98a5b176ee8d4a10edd357 Added h1 tag
+aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18 First Commit
+$ git log --pretty=oneline '--until=5 minutes ago'
+
+$ git log --pretty=oneline '--author=Егор Пономаренко'
+24ea282310e391c4d46ef0e8d3b40c0fda852572 Added HTML header
+3956ed2e22b241d8f831afbeb170186f393ae82d Added standard HTML page tags
+6580163052075c35df98a5b176ee8d4a10edd357 Added h1 tag
+aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18 First Commit
+$ git log --pretty=oneline --all
+24ea282310e391c4d46ef0e8d3b40c0fda852572 Added HTML header
+3956ed2e22b241d8f831afbeb170186f393ae82d Added standard HTML page tags
+6580163052075c35df98a5b176ee8d4a10edd357 Added h1 tag
+aab87b21eaf0f3cdaa91e8b4a4f130f1ebb41a18 First Commit
+$ git log '--pretty=format:%h %ad | %s%d [%an]' --graph --date=short
+* 24ea282 2026-12-21 | Added HTML header (HEAD -> master) [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout aab87b2
+Note: switching to 'aab87b2'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at aab87b2 First Commit
+$ cat hello.html
+Hello, World
+$ git checkout master
+Previous HEAD position was aab87b2 First Commit
+Switched to branch 'master'
+$ cat hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+Запись файла hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+    <!-- This is a bad comment.  We want to revert it. -->
+  </body>
+</html>
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git checkout hello.html
+Updated 1 path from the index
+$ git status
+On branch master
+nothing to commit, working tree clean
+$ cat hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+Запись файла hello.html
+<html>
+  <head>
+    <!-- This is an unwanted but staged comment -->
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git add hello.html
+
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+$ git reset HEAD hello.html
+Unstaged changes after reset:
+M	hello.html
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git checkout hello.html
+Updated 1 path from the index
+$ git status
+On branch master
+nothing to commit, working tree clean
+Запись файла hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+    <!-- This is an unwanted but committed change -->
+  </body>
+</html>
+$ git add hello.html
+
+$ git commit -m 'Oops, we didnt want this commit'
+[master 737d5be] Oops, we didnt want this commit
+ 1 file changed, 1 insertion(+)
+$ git rev-parse HEAD
+737d5bef5fe10f970a1149cad263565592793cbf
+$ git revert HEAD --no-edit
+[master f4d4d24] Revert "Oops, we didnt want this commit"
+ Date: Mon Dec 21 21:30:54 2026 +0500
+ 1 file changed, 1 deletion(-)
+$ git rev-parse HEAD
+f4d4d24c9d1b1535171a2974646c1498e04b65c5
+$ git diff --exit-code 24ea282310e391c4d46ef0e8d3b40c0fda852572 HEAD
+
+$ git hist
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" (HEAD -> master) [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git remote add origin https://github.com/by-prod-Egorik/hello-git-lab.git
+
+$ git remote -v
+origin	https://github.com/by-prod-Egorik/hello-git-lab.git (fetch)
+origin	https://github.com/by-prod-Egorik/hello-git-lab.git (push)
+$ git log --oneline
+f4d4d24 Revert "Oops, we didnt want this commit"
+737d5be Oops, we didnt want this commit
+24ea282 Added HTML header
+3956ed2 Added standard HTML page tags
+6580163 Added h1 tag
+aab87b2 First Commit
+$ git checkout -b style
+Switched to a new branch 'style'
+$ git status
+On branch style
+nothing to commit, working tree clean
+Запись файла style.css
+h1 {
+  color: red;
+}
+$ git add style.css
+
+$ git commit -m 'Added css stylesheet'
+[style 35ef900] Added css stylesheet
+ 1 file changed, 3 insertions(+)
+ create mode 100644 style.css
+$ git rev-parse HEAD
+35ef900dc6323660b5331b00bfdbc8082e284e48
+Запись файла hello.html
+<html>
+  <head>
+    <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git add hello.html
+
+$ git commit -m 'Hello uses style.css'
+[style b988a99] Hello uses style.css
+ 1 file changed, 1 insertion(+)
+$ git rev-parse HEAD
+b988a99ba460e82776c703472cb23e32587580ee
+$ git config --global --get alias.hist
+log --pretty=format:%h%x20%ad%x20%x7C%x20%s%d%x20[%an] --graph --date=short
+$ git hist --all
+* b988a99 2026-12-21 | Hello uses style.css (HEAD -> style) [Егор Пономаренко]
+* 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" (master) [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout master
+Switched to branch 'master'
+$ cat hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git checkout style
+Switched to branch 'style'
+$ cat hello.html
+<html>
+  <head>
+    <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+$ git checkout master
+Switched to branch 'master'
+Создан пустой файл README
+$ git add README
+
+$ git commit -m 'Added README'
+[master fd52b90] Added README
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 README
+$ git rev-parse HEAD
+fd52b90d52a357c173375f7ad6a5ee1767d29189
+$ git hist --all
+* fd52b90 2026-12-21 | Added README (HEAD -> master) [Егор Пономаренко]
+| * b988a99 2026-12-21 | Hello uses style.css (style) [Егор Пономаренко]
+| * 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout style
+Switched to branch 'style'
+$ git merge --no-edit master
+Merge made by the 'ort' strategy.
+ README | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 README
+$ git rev-parse HEAD
+146fe03a58547cc6d04efb7ff10f2ae567359c25
+$ git hist --all
+*   146fe03 2026-12-21 | Merge branch 'master' into style (HEAD -> style) [Егор Пономаренко]
+|\  
+| * fd52b90 2026-12-21 | Added README (master) [Егор Пономаренко]
+* | b988a99 2026-12-21 | Hello uses style.css [Егор Пономаренко]
+* | 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout master
+Switched to branch 'master'
+Запись файла hello.html
+<html>
+  <head>
+    <!-- no style -->
+  </head>
+  <body>
+    <h1>Hello, World! Life is great!</h1>
+  </body>
+</html>
+$ git add hello.html
+
+$ git commit -m 'Life is great!'
+[master 91826cb] Life is great!
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+$ git rev-parse HEAD
+91826cbadb436fcf52cdcca71b5a08263baa331d
+$ git hist --all
+* 91826cb 2026-12-21 | Life is great! (HEAD -> master) [Егор Пономаренко]
+| *   146fe03 2026-12-21 | Merge branch 'master' into style (style) [Егор Пономаренко]
+| |\  
+| |/  
+|/|   
+* | fd52b90 2026-12-21 | Added README [Егор Пономаренко]
+| * b988a99 2026-12-21 | Hello uses style.css [Егор Пономаренко]
+| * 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout style
+Switched to branch 'style'
+$ git merge master
+Auto-merging hello.html
+CONFLICT (content): Merge conflict in hello.html
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status
+On branch style
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ cat hello.html
+<html>
+  <head>
+<<<<<<< HEAD
+    <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+=======
+    <!-- no style -->
+>>>>>>> master
+  </head>
+  <body>
+    <h1>Hello, World! Life is great!</h1>
+  </body>
+</html>
+$ git diff
+diff --cc hello.html
+index 7bca551,84c6e4a..0000000
+--- a/hello.html
++++ b/hello.html
+@@@ -1,8 -1,8 +1,12 @@@
+  <html>
+    <head>
+++<<<<<<< HEAD
+ +    <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+++=======
++     <!-- no style -->
+++>>>>>>> master
+    </head>
+    <body>
+-     <h1>Hello, World!</h1>
++     <h1>Hello, World! Life is great!</h1>
+    </body>
+  </html>
+Запись файла hello.html
+<html>
+  <head>
+    <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+  </head>
+  <body>
+    <h1>Hello, World! Life is great!</h1>
+  </body>
+</html>
+$ git add hello.html
+
+$ git diff --cached
+diff --git a/hello.html b/hello.html
+index 7bca551..6415b5d 100644
+--- a/hello.html
++++ b/hello.html
+@@ -3,6 +3,6 @@
+     <link type="text/css" rel="stylesheet" media="all" href="style.css" />
+   </head>
+   <body>
+-    <h1>Hello, World!</h1>
++    <h1>Hello, World! Life is great!</h1>
+   </body>
+ </html>
+$ git commit -m 'Merged master fixed conflict.'
+[style 072448e] Merged master fixed conflict.
+$ git rev-parse HEAD
+072448eb41428527efde7739611eba2a49dc77d1
+$ git checkout style
+Already on 'style'
+$ git hist
+*   072448e 2026-12-21 | Merged master fixed conflict. (HEAD -> style) [Егор Пономаренко]
+|\  
+| * 91826cb 2026-12-21 | Life is great! (master) [Егор Пономаренко]
+* | 146fe03 2026-12-21 | Merge branch 'master' into style [Егор Пономаренко]
+|\| 
+| * fd52b90 2026-12-21 | Added README [Егор Пономаренко]
+* | b988a99 2026-12-21 | Hello uses style.css [Егор Пономаренко]
+* | 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git branch merge-conflict
+
+$ git log --graph --oneline --all
+*   072448e Merged master fixed conflict.
+|\  
+| * 91826cb Life is great!
+* | 146fe03 Merge branch 'master' into style
+|\| 
+| * fd52b90 Added README
+* | b988a99 Hello uses style.css
+* | 35ef900 Added css stylesheet
+|/  
+* f4d4d24 Revert "Oops, we didnt want this commit"
+* 737d5be Oops, we didnt want this commit
+* 24ea282 Added HTML header
+* 3956ed2 Added standard HTML page tags
+* 6580163 Added h1 tag
+* aab87b2 First Commit
+$ git status --porcelain
+
+$ git rev-parse HEAD
+072448eb41428527efde7739611eba2a49dc77d1
+$ git rev-parse merge-conflict
+072448eb41428527efde7739611eba2a49dc77d1
+$ git reset --hard b988a99ba460e82776c703472cb23e32587580ee
+HEAD is now at b988a99 Hello uses style.css
+$ git hist --all
+*   072448e 2026-12-21 | Merged master fixed conflict. (merge-conflict) [Егор Пономаренко]
+|\  
+| * 91826cb 2026-12-21 | Life is great! (master) [Егор Пономаренко]
+* | 146fe03 2026-12-21 | Merge branch 'master' into style [Егор Пономаренко]
+|\| 
+| * fd52b90 2026-12-21 | Added README [Егор Пономаренко]
+* | b988a99 2026-12-21 | Hello uses style.css (HEAD -> style) [Егор Пономаренко]
+* | 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout master
+Switched to branch 'master'
+$ git hist
+* 91826cb 2026-12-21 | Life is great! (HEAD -> master) [Егор Пономаренко]
+* fd52b90 2026-12-21 | Added README [Егор Пономаренко]
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git rev-parse HEAD
+91826cbadb436fcf52cdcca71b5a08263baa331d
+$ git rev-parse 'merge-conflict^2'
+91826cbadb436fcf52cdcca71b5a08263baa331d
+$ git reset --hard fd52b90d52a357c173375f7ad6a5ee1767d29189
+HEAD is now at fd52b90 Added README
+$ git hist --all
+*   072448e 2026-12-21 | Merged master fixed conflict. (merge-conflict) [Егор Пономаренко]
+|\  
+| * 91826cb 2026-12-21 | Life is great! [Егор Пономаренко]
+* | 146fe03 2026-12-21 | Merge branch 'master' into style [Егор Пономаренко]
+|\| 
+| * fd52b90 2026-12-21 | Added README (HEAD -> master) [Егор Пономаренко]
+* | b988a99 2026-12-21 | Hello uses style.css (style) [Егор Пономаренко]
+* | 35ef900 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+|/  
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git checkout style
+Switched to branch 'style'
+$ git rebase master
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/style.
+$ git hist
+* af08a4b 2026-12-21 | Hello uses style.css (HEAD -> style) [Егор Пономаренко]
+* 715c1d5 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+* fd52b90 2026-12-21 | Added README (master) [Егор Пономаренко]
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git rev-parse HEAD
+af08a4b549fbc90aa63dd1f77400347fd9a7cee8
+$ git checkout master
+Switched to branch 'master'
+$ git merge --ff-only style
+Updating fd52b90..af08a4b
+Fast-forward
+ hello.html | 1 +
+ style.css  | 3 +++
+ 2 files changed, 4 insertions(+)
+ create mode 100644 style.css
+$ git hist
+* af08a4b 2026-12-21 | Hello uses style.css (HEAD -> master, style) [Егор Пономаренко]
+* 715c1d5 2026-12-21 | Added css stylesheet [Егор Пономаренко]
+* fd52b90 2026-12-21 | Added README [Егор Пономаренко]
+* f4d4d24 2026-12-21 | Revert "Oops, we didnt want this commit" [Егор Пономаренко]
+* 737d5be 2026-12-21 | Oops, we didnt want this commit [Егор Пономаренко]
+* 24ea282 2026-12-21 | Added HTML header [Егор Пономаренко]
+* 3956ed2 2026-12-21 | Added standard HTML page tags [Егор Пономаренко]
+* 6580163 2026-12-21 | Added h1 tag [Егор Пономаренко]
+* aab87b2 2026-12-21 | First Commit [Егор Пономаренко]
+$ git diff --exit-code 146fe03a58547cc6d04efb7ff10f2ae567359c25 af08a4b549fbc90aa63dd1f77400347fd9a7cee8
+
+$ git diff --exit-code master style
+
+$ git range-diff f4d4d24c9d1b1535171a2974646c1498e04b65c5..b988a99ba460e82776c703472cb23e32587580ee fd52b90d52a357c173375f7ad6a5ee1767d29189..af08a4b549fbc90aa63dd1f77400347fd9a7cee8
+1:  35ef900 = 1:  715c1d5 Added css stylesheet
+2:  b988a99 = 2:  af08a4b Hello uses style.css
+Запись файла .gitignore
+bin/
+obj/
+.vs/
+*.user
+$ git add Lab1 .gitignore
+
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   .gitignore
+	new file:   Lab1/MethodsLibrary.Tests/MethodsLibrary.Tests.csproj
+	new file:   Lab1/MethodsLibrary.Tests/UtilityMethodsTests.cs
+	new file:   Lab1/MethodsLibrary/MethodsLibrary.csproj
+	new file:   Lab1/MethodsLibrary/UtilityMethods.cs
+$ git commit -m 'Add Lab 1 library and NUnit tests'
+[master a7f868e] Add Lab 1 library and NUnit tests
+ 5 files changed, 314 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 Lab1/MethodsLibrary.Tests/MethodsLibrary.Tests.csproj
+ create mode 100644 Lab1/MethodsLibrary.Tests/UtilityMethodsTests.cs
+ create mode 100644 Lab1/MethodsLibrary/MethodsLibrary.csproj
+ create mode 100644 Lab1/MethodsLibrary/UtilityMethods.cs
+$ git rev-parse HEAD
+a7f868e62f4c40f8e322b50ea495513f7dc823b5

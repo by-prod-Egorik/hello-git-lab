@@ -1,0 +1,53 @@
+Lab1 · NUnit · Release · .NET 8
+50 / 50 passed
+
+Passed  Factorial_Negative_Throws
+Passed  Factorial_ReturnsExpected(0,"1")
+Passed  Factorial_ReturnsExpected(1,"1")
+Passed  Factorial_ReturnsExpected(20,"2432902008176640000")
+Passed  Factorial_ReturnsExpected(5,"120")
+Passed  Fibonacci_Negative_Throws
+Passed  Fibonacci_ReturnsExpected(0,"0")
+Passed  Fibonacci_ReturnsExpected(1,"1")
+Passed  Fibonacci_ReturnsExpected(50,"12586269025")
+Passed  Fibonacci_ReturnsExpected(7,"13")
+Passed  FindSubstring_NullPattern_Throws
+Passed  FindSubstring_NullText_Throws
+Passed  FindSubstring_ReturnsExpected("","a",-1)
+Passed  FindSubstring_ReturnsExpected("abc","",0)
+Passed  FindSubstring_ReturnsExpected("banana","ana",1)
+Passed  FindSubstring_ReturnsExpected("hello world","world",6)
+Passed  FindSubstring_ReturnsExpected("hello","xyz",-1)
+Passed  IsPalindrome_Null_Throws
+Passed  IsPalindrome_ReturnsExpected("  ",True)
+Passed  IsPalindrome_ReturnsExpected("",True)
+Passed  IsPalindrome_ReturnsExpected("Hello",False)
+Passed  IsPalindrome_ReturnsExpected("level",True)
+Passed  IsPalindrome_ReturnsExpected("А роза упала на лапу Азора",True)
+Passed  IsPrime_ReturnsExpected(-7,False)
+Passed  IsPrime_ReturnsExpected(0,False)
+Passed  IsPrime_ReturnsExpected(1,False)
+Passed  IsPrime_ReturnsExpected(100,False)
+Passed  IsPrime_ReturnsExpected(17,True)
+Passed  IsPrime_ReturnsExpected(2,True)
+Passed  IsPrime_ReturnsExpected(3,True)
+Passed  IsPrime_ReturnsExpected(9,False)
+Passed  ReverseInt32_ReturnsExpected(-120,-21)
+Passed  ReverseInt32_ReturnsExpected(0,0)
+Passed  ReverseInt32_ReturnsExpected(100,1)
+Passed  ReverseInt32_ReturnsExpected(123,321)
+Passed  ReverseInt32_ReturnsExpected(1534236469,0)
+Passed  ReverseInt32_ReturnsExpected(int.MinValue,0)
+Passed  SortArray_Null_Throws
+Passed  SortArray_ReturnsSortedCopy([-2, 5, 0, -2],[-2, -2, 0, 5])
+Passed  SortArray_ReturnsSortedCopy([3, 1, 2],[1, 2, 3])
+Passed  SortArray_ReturnsSortedCopy([7],[7])
+Passed  SortArray_ReturnsSortedCopy([],[])
+Passed  ToRoman_OutOfRange_Throws(-1)
+Passed  ToRoman_OutOfRange_Throws(0)
+Passed  ToRoman_OutOfRange_Throws(4000)
+Passed  ToRoman_ReturnsExpected(1,"I")
+Passed  ToRoman_ReturnsExpected(1994,"MCMXCIV")
+Passed  ToRoman_ReturnsExpected(3999,"MMMCMXCIX")
+Passed  ToRoman_ReturnsExpected(4,"IV")
+Passed  ToRoman_ReturnsExpected(58,"LVIII")
