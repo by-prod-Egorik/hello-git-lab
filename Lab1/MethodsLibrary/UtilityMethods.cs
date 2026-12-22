@@ -136,7 +136,7 @@ public static class UtilityMethods
 
     public static string ToRoman(int x)
     {
-        if (x < 1 || x > 3999)
+        if (x < 1 || x > 13999)
             throw new ArgumentOutOfRangeException(nameof(x), "Допустимый диапазон: от 1 до 3999.");
 
         int[] values = { 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 };
