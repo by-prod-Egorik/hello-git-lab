@@ -1,0 +1,81 @@
+name: Lab 1 - Build and test
+
+on:
+  push:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: Lab1/MethodsLibrary.Tests/MethodsLibrary.Tests.csproj
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  build:
+    name: Build .NET 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore dependencies
+        run: dotnet restore "$PROJECT"
+      - name: Build library and tests
+        run: dotnet build "$PROJECT" -c Release --no-restore -o build
+      - name: Publish compiled tests
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: compiled-tests
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
+
+  test:
+    name: Run NUnit tests
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: compiled-tests
+          path: build
+      - name: Test compiled assembly
+        run: |
+          dotnet vstest build/MethodsLibrary.Tests.dll \
+            --Logger:"console;verbosity=normal" --TestAdapterPath:build \
+            --Logger:"trx;LogFileName=lab1.trx" \
+            --ResultsDirectory:results
+      - name: Publish test report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nunit-results
+          path: results/lab1.trx
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check and summarize results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          root = ET.parse("results/lab1.trx")
+          stats = root.find(".//{*}Counters").attrib
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### NUnit results", file=out)
+              for key in ["total", "passed", "failed", "notExecuted"]:
+                  print(f"- {key}: {stats[key]}", file=out)
+          if int(stats["executed"]) == 0:
+              raise SystemExit("No tests executed")
+          PY
